@@ -58,7 +58,17 @@ outside `examples/` imports from `evoploy.examples`.
 pip install evoploy                       # once published to PyPI
 ```
 
-From source:
+Directly from GitHub (no clone needed):
+
+```bash
+pip install "git+https://github.com/TimeWz667/EvoPloy.git"
+# pin to a branch, tag, or commit:
+pip install "git+https://github.com/TimeWz667/EvoPloy.git@v0.1.0"
+# with extras:
+pip install "evoploy[dev] @ git+https://github.com/TimeWz667/EvoPloy.git"
+```
+
+From a local clone (editable, for development):
 
 ```bash
 git clone https://github.com/TimeWz667/EvoPloy
