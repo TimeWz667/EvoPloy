@@ -11,6 +11,7 @@ Python scheduler). ``deploy()`` is concrete on the base class and owns:
 
 Subclasses implement build_deployment / build_model / run.
 """
+
 from __future__ import annotations
 
 import uuid
@@ -29,7 +30,7 @@ if TYPE_CHECKING:
 
 
 class Battlefield(ABC):
-    def __init__(self, scenario: "Scenario", seed: int | None = None):
+    def __init__(self, scenario: Scenario, seed: int | None = None):
         self.scenario = scenario
         self.seed = seed
 
@@ -37,16 +38,16 @@ class Battlefield(ABC):
     @abstractmethod
     def build_deployment(
         self,
-        player_agent_specs: list[tuple["Player", int]],
+        player_agent_specs: list[tuple[Player, int]],
         capacity: int,
         seed: int | None,
-    ) -> "DeploymentSpec":
+    ) -> DeploymentSpec:
         raise NotImplementedError
 
     @abstractmethod
     def build_model(
         self,
-        deployment: "DeploymentSpec",
+        deployment: DeploymentSpec,
         player_lookup: dict,
         env_seed: int | None = None,
         dynamics_seed: int | None = None,
@@ -66,12 +67,12 @@ class Battlefield(ABC):
     # ---------------------------------------------------------------- orchestration
     def deploy(
         self,
-        players: list["Player"],
+        players: list[Player],
         capacity: int,
-        allocator: "InstanceAllocator",
+        allocator: InstanceAllocator,
         steps: int = 1,
         realisations: int = 1,
-        recorder: "MetaRecorder | None" = None,
+        recorder: MetaRecorder | None = None,
     ) -> None:
         """
         One full generation's worth of battlefield activity. ONE

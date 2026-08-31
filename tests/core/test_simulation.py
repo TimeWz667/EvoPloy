@@ -1,27 +1,37 @@
 """Coverage for the Simulation orchestrator."""
+
 from __future__ import annotations
 
 import networkx as nx
 
+from evoploy.adapters.networkx_adapter import NetworkXBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.population import Population
 from evoploy.records.recorder import MetaRecorder
-from evoploy.adapters.networkx_adapter import NetworkXBattlefield
 from evoploy.scenarios.hawk_dove import HawkDoveScenario
 from evoploy.simulation import Simulation
 from evoploy.strategies.hawk_dove_strategies import AlwaysDove, AlwaysHawk
 
 
 def _sim():
-    players = [Player(player_id=f"p{i}", strategy=(AlwaysHawk if i % 2 else AlwaysDove)())
-               for i in range(6)]
+    players = [
+        Player(player_id=f"p{i}", strategy=(AlwaysHawk if i % 2 else AlwaysDove)())
+        for i in range(6)
+    ]
     recorder = MetaRecorder()
     population = Population(players, recorder)
     scenario = HawkDoveScenario(graph_factory=lambda s: nx.path_graph(6))
     battlefield = NetworkXBattlefield(scenario=scenario, seed=1)
-    sim = Simulation(population, battlefield, FixedAllocator(1), recorder,
-                     capacity=6, steps_per_generation=1, realisations_per_generation=2)
+    sim = Simulation(
+        population,
+        battlefield,
+        FixedAllocator(1),
+        recorder,
+        capacity=6,
+        steps_per_generation=1,
+        realisations_per_generation=2,
+    )
     return sim, players, recorder
 
 

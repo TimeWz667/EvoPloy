@@ -1,4 +1,5 @@
 """Tests for MetaRecorder, the storage backends, and the serializers."""
+
 from __future__ import annotations
 
 import pytest
@@ -14,8 +15,13 @@ from evoploy.records.serializers.pickle_serializer import PickleSerializer
 
 def _pr(player_id="alice", generation=0, realisation_id="r0", action=Action.HAWK) -> PlayerRecord:
     return PlayerRecord(
-        player_id=player_id, generation=generation, realisation_id=realisation_id,
-        action=action, raw_payoff=2.0, utility=4.0, agent_ids=["alice", "bob"],
+        player_id=player_id,
+        generation=generation,
+        realisation_id=realisation_id,
+        action=action,
+        raw_payoff=2.0,
+        utility=4.0,
+        agent_ids=["alice", "bob"],
         context={"steps": 1},
     )
 
@@ -46,7 +52,7 @@ def test_sqlite_encodes_enum_action_as_value(tmp_path):
     backend = SQLiteBackend(str(tmp_path / "sim.db"))
     backend.insert_player_record(_pr(action=Action.DOVE))
     (rec,) = backend.all_player_records()
-    assert rec.action == "Dove"                      # enum stored as its .value
+    assert rec.action == "Dove"  # enum stored as its .value
     assert rec.agent_ids == ["alice", "bob"]
     assert rec.context == {"steps": 1}
 
@@ -57,7 +63,9 @@ def test_archive_and_restore(serializer, tmp_path):
     rec.backend.insert_player_record(_pr())
     rec.backend.insert_realisation_log(_log())
 
-    path = str(tmp_path / ("archive" + (".json" if isinstance(serializer, JSONSerializer) else ".pkl")))
+    path = str(
+        tmp_path / ("archive" + (".json" if isinstance(serializer, JSONSerializer) else ".pkl"))
+    )
     rec.archive(path, serializer)
     restored = rec.restore(path, serializer)
 

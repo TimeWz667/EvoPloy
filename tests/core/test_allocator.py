@@ -1,4 +1,5 @@
 """Tests for evoploy.core.allocator."""
+
 from __future__ import annotations
 
 import random

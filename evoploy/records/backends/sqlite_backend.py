@@ -5,6 +5,7 @@ SQLiteBackend: default persistent backend -- zero external dependencies.
 as JSON text (see records._encoding). Enum actions are stored as their
 ``.value``; reads return that value, not the Enum object.
 """
+
 from __future__ import annotations
 
 import sqlite3
@@ -74,29 +75,25 @@ class SQLiteBackend(StorageBackend):
         self.conn.commit()
 
     # ------------------------------------------------------------------ queries
+    @staticmethod
+    def _where(filters: dict) -> tuple[str, list]:
+        active = [(col, val) for col, val in filters.items() if val is not None]
+        if not active:
+            return "", []
+        clause = " WHERE " + " AND ".join(f"{col} = ?" for col, _ in active)
+        return clause, [val for _, val in active]
+
     def query_player_records(self, player_id=None, generation=None, realisation_id=None):
-        clauses, params = [], []
-        if player_id is not None:
-            clauses.append("player_id = ?"); params.append(player_id)
-        if generation is not None:
-            clauses.append("generation = ?"); params.append(generation)
-        if realisation_id is not None:
-            clauses.append("realisation_id = ?"); params.append(realisation_id)
-        sql = "SELECT * FROM player_records"
-        if clauses:
-            sql += " WHERE " + " AND ".join(clauses)
-        return [self._row_to_player_record(r) for r in self.conn.execute(sql, params)]
+        where, params = self._where(
+            {"player_id": player_id, "generation": generation, "realisation_id": realisation_id}
+        )
+        rows = self.conn.execute("SELECT * FROM player_records" + where, params)
+        return [self._row_to_player_record(r) for r in rows]
 
     def query_realisation_logs(self, generation=None, realisation_id=None):
-        clauses, params = [], []
-        if generation is not None:
-            clauses.append("generation = ?"); params.append(generation)
-        if realisation_id is not None:
-            clauses.append("realisation_id = ?"); params.append(realisation_id)
-        sql = "SELECT * FROM realisation_logs"
-        if clauses:
-            sql += " WHERE " + " AND ".join(clauses)
-        return [self._row_to_realisation_log(r) for r in self.conn.execute(sql, params)]
+        where, params = self._where({"generation": generation, "realisation_id": realisation_id})
+        rows = self.conn.execute("SELECT * FROM realisation_logs" + where, params)
+        return [self._row_to_realisation_log(r) for r in rows]
 
     def all_player_records(self):
         return self.query_player_records()

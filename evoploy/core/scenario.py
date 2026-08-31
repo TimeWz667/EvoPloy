@@ -7,14 +7,15 @@ adapters can be swapped without touching scenario code. Adapters only
 manage scheduling/execution and emit raw game statistics; utility/fitness
 calculation happens outside, in Player/Population.
 """
+
 from __future__ import annotations
 
 import random
 from abc import ABC, abstractmethod
-from typing import Any, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from evoploy.core.deployment import DeploymentSpec, AgentPlacement
+    from evoploy.core.deployment import AgentPlacement, DeploymentSpec
     from evoploy.core.player import Player
 
 
@@ -30,7 +31,7 @@ class Environment(ABC):
         """Optional early-stop condition."""
         return False
 
-    def perceive(self, placement: "AgentPlacement") -> dict:
+    def perceive(self, placement: AgentPlacement) -> dict:
         """What a given agent can observe. Called only if strategy.requires_perception."""
         return {}
 
@@ -62,15 +63,15 @@ class Scenario(ABC):
     @abstractmethod
     def build_deployment(
         self,
-        player_agent_specs: list[tuple["Player", int]],
+        player_agent_specs: list[tuple[Player, int]],
         capacity: int,
         seed: int | None,
-    ) -> "DeploymentSpec":
+    ) -> DeploymentSpec:
         """Called ONCE per generation. Performance-neutral placement."""
         raise NotImplementedError
 
     @abstractmethod
-    def build_environment(self, deployment: "DeploymentSpec", rng: random.Random) -> Environment:
+    def build_environment(self, deployment: DeploymentSpec, rng: random.Random) -> Environment:
         """
         Called once PER REALISATION. Rebuilds environment state from the
         fixed deployment using an RNG seeded from the shared generation seed

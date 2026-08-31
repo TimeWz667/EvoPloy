@@ -9,6 +9,7 @@ cross-generation bookkeeping).
 Backend selection is via environment variables (see api.dependencies), or
 pass a pre-built MetaRecorder to create_app() -- handy for tests.
 """
+
 from __future__ import annotations
 
 from contextlib import asynccontextmanager

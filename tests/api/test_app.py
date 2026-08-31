@@ -1,4 +1,5 @@
 """Tests for the FastAPI transport layer."""
+
 from __future__ import annotations
 
 import pytest
@@ -59,5 +60,9 @@ def test_realisation_logs(client):
 
 def test_openapi_lists_all_routes(client):
     paths = client.get("/openapi.json").json()["paths"]
-    assert {"/records", "/realisations", "/players/{player_id}/records",
-            "/generations/{generation}/records"} <= set(paths)
+    assert {
+        "/records",
+        "/realisations",
+        "/players/{player_id}/records",
+        "/generations/{generation}/records",
+    } <= set(paths)

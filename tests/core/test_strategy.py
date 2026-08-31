@@ -1,4 +1,5 @@
 """Coverage for the Strategy abstract base."""
+
 from __future__ import annotations
 
 import random

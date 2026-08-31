@@ -1,4 +1,5 @@
 """Coverage for the pydantic response models."""
+
 from __future__ import annotations
 
 from evoploy.api.models import (

@@ -1,14 +1,14 @@
 """Coverage for the Serializer interface and the concrete serializers."""
+
 from __future__ import annotations
 
 import pytest
 
+from evoploy.games.hawk_dove_game import Action
 from evoploy.records.schema import PlayerRecord, RealisationLog
 from evoploy.records.serializers.base import Serializer
 from evoploy.records.serializers.json_serializer import JSONSerializer
 from evoploy.records.serializers.pickle_serializer import PickleSerializer
-
-from evoploy.games.hawk_dove_game import Action
 
 
 def _payload():

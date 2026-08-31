@@ -3,6 +3,7 @@ Strategy: the decision-making unit attached to a Player. Persists across
 all generations -- evolution mutates/selects Strategy instances, but the
 object's lineage is what's heritable, not per-generation state.
 """
+
 from __future__ import annotations
 
 import random
@@ -37,4 +38,4 @@ class Strategy(ABC):
         operator (Population.select_and_mutate). Base implementation is a
         no-op; parametrised strategies override it to jitter their params.
         """
-        return None
+        return

@@ -1,4 +1,5 @@
 """SIR vaccination game mechanics: actions, health states, cost functions."""
+
 from __future__ import annotations
 
 from enum import Enum
@@ -16,8 +17,8 @@ class Health(Enum):
     VACCINATED = "V"
 
 
-BETA = 0.35                        # per-edge transmission probability per step
-GAMMA = 0.25                       # recovery probability per step
+BETA = 0.35  # per-edge transmission probability per step
+GAMMA = 0.25  # recovery probability per step
 INITIAL_INFECTED_FRACTION = 0.03
 MAX_EPIDEMIC_STEPS = 30
 

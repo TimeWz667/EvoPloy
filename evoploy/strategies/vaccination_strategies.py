@@ -5,6 +5,7 @@ These decide ONCE per generation (a "flu season" commitment), so decide()
 here is called from SIRLatticeScenario.build_deployment() rather than from
 an adapter's per-realisation perceive_and_decide phase.
 """
+
 from __future__ import annotations
 
 import random
@@ -35,6 +36,7 @@ class AntiVax(Strategy):
 
 class FreeRider(Strategy):
     """Vaccinates only when neighbor vaccination coverage looks LOW."""
+
     requires_perception = True
 
     def __init__(self, threshold: float = 0.5):
@@ -58,6 +60,7 @@ class RationalVaccinator(Strategy):
     Best-responds to perceived neighbor vaccination coverage by comparing
     the expected cost of vaccinating vs. not.
     """
+
     requires_perception = True
 
     def estimate_utility(self, perception, traits, history) -> float:

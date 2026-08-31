@@ -2,6 +2,7 @@
 Top-level orchestrator: wires Population + Battlefield + Allocator +
 Scenario + MetaRecorder together and drives the full multi-generation run.
 """
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,10 +17,10 @@ if TYPE_CHECKING:
 class Simulation:
     def __init__(
         self,
-        population: "Population",
-        battlefield: "Battlefield",
-        allocator: "InstanceAllocator",
-        recorder: "MetaRecorder",
+        population: Population,
+        battlefield: Battlefield,
+        allocator: InstanceAllocator,
+        recorder: MetaRecorder,
         capacity: int,
         steps_per_generation: int = 1,
         realisations_per_generation: int = 1,

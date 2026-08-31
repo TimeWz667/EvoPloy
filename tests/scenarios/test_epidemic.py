@@ -1,4 +1,5 @@
 """Tests for the reference EpidemicScenario."""
+
 from __future__ import annotations
 
 import random
@@ -8,8 +9,11 @@ from evoploy.scenarios.epidemic import EpidemicScenario
 
 def _env(**overrides):
     config = {
-        "population": 30, "initial_infected": 3, "initial_resources": 0.0,
-        "beta": 0.05, "gamma": 0.6,
+        "population": 30,
+        "initial_infected": 3,
+        "initial_resources": 0.0,
+        "beta": 0.05,
+        "gamma": 0.6,
     }
     config.update(overrides)
     scenario = EpidemicScenario(config)
@@ -43,7 +47,7 @@ def test_proportional_arbiter_splits_scarce_pool():
     arbiter.submit_claim("b", 2.0)
     aggregated = arbiter.resolve(env)
 
-    assert aggregated["total_granted"] == 6.0                 # capped at the pool
+    assert aggregated["total_granted"] == 6.0  # capped at the pool
     assert arbiter.payoff_for("a", env) > arbiter.payoff_for("b", env)
     # claims 6:2 -> scale 6/8 -> a granted 4.5, payoff = 0.9 * 4.5
     assert abs(arbiter.payoff_for("a", env) - 4.5 * 0.9) < 1e-9

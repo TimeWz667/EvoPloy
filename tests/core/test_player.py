@@ -1,9 +1,10 @@
 """Tests for evoploy.core.player."""
+
 from __future__ import annotations
 
 from evoploy.core.player import Player
-from evoploy.strategies.hawk_dove_strategies import AlwaysHawk
 from evoploy.games.hawk_dove_game import Action
+from evoploy.strategies.hawk_dove_strategies import AlwaysHawk
 
 
 def _player(**kw) -> Player:

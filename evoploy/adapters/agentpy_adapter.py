@@ -9,6 +9,7 @@ extension point is discoverable, and gated behind the optional dependency:
 
     pip install evoploy[agentpy]
 """
+
 from __future__ import annotations
 
 from evoploy.core.battlefield import Battlefield

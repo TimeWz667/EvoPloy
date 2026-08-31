@@ -9,6 +9,7 @@ structurally enforced, not just by convention:
 - PlayerView      : read-only, restricted to one player's own records. Used
                     for Population bookkeeping -- NEVER exposed to Strategy.decide().
 """
+
 from __future__ import annotations
 
 from evoploy.records.backends.base import StorageBackend

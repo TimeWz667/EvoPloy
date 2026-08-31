@@ -23,15 +23,14 @@ import random
 
 import networkx as nx
 
+from evoploy.adapters.networkx_adapter import NetworkXBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.population import Population
-from evoploy.records.recorder import MetaRecorder
-from evoploy.simulation import Simulation
-
-from evoploy.adapters.networkx_adapter import NetworkXBattlefield
 from evoploy.games.hawk_dove_game import C, V
+from evoploy.records.recorder import MetaRecorder
 from evoploy.scenarios.hawk_dove import HawkDoveScenario
+from evoploy.simulation import Simulation
 from evoploy.strategies.hawk_dove_strategies import (
     AlwaysDove,
     AlwaysHawk,

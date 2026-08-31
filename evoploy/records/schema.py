@@ -3,6 +3,7 @@ Persistence-layer schema. Distinct from core.player.PlayerRecord (the
 short-term, in-memory record) -- these are the long-term records written
 to the MetaRecorder's backend.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -24,6 +25,7 @@ class PlayerRecord:
 @dataclass
 class RealisationLog:
     """One shared record per realisation -- environment-level, not per-player."""
+
     realisation_id: str
     generation: int
     generation_seed: int | None

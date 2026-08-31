@@ -1,4 +1,5 @@
 """Tests for Battlefield.deploy() orchestration, using a fake backend."""
+
 from __future__ import annotations
 
 import pytest
@@ -7,9 +8,9 @@ from evoploy.core.allocator import FixedAllocator
 from evoploy.core.battlefield import Battlefield
 from evoploy.core.deployment import AgentPlacement, DeploymentSpec
 from evoploy.core.player import Player
+from evoploy.games.hawk_dove_game import Action
 from evoploy.records.recorder import MetaRecorder
 from evoploy.strategies.hawk_dove_strategies import AlwaysHawk
-from evoploy.games.hawk_dove_game import Action
 
 
 class FakeBattlefield(Battlefield):
@@ -27,8 +28,12 @@ class FakeBattlefield(Battlefield):
         for player, n in player_agent_specs:
             for idx in range(n):
                 placements.append(
-                    AgentPlacement(player_id=player.id, instance_index=idx,
-                                   location=f"{player.id}:{idx}", neighbor_ids=[])
+                    AgentPlacement(
+                        player_id=player.id,
+                        instance_index=idx,
+                        location=f"{player.id}:{idx}",
+                        neighbor_ids=[],
+                    )
                 )
         return DeploymentSpec(placements=placements, initial_resources={}, layout_seed=seed)
 
@@ -60,8 +65,8 @@ def test_one_deployment_reused_across_realisations():
 def test_shared_generation_seed_but_distinct_dynamics_seeds():
     bf = FakeBattlefield(seed=100)
     bf.deploy(_players(), capacity=3, allocator=FixedAllocator(1), realisations=3)
-    assert len(set(bf.env_seeds)) == 1                      # identical env seed
-    assert len(set(bf.dynamics_seeds)) == 3                 # unique per realisation
+    assert len(set(bf.env_seeds)) == 1  # identical env seed
+    assert len(set(bf.dynamics_seeds)) == 3  # unique per realisation
     assert bf.env_seeds[0] not in bf.dynamics_seeds
 
 
@@ -72,7 +77,7 @@ def test_records_written_for_every_realisation():
     bf.deploy(players, capacity=3, allocator=FixedAllocator(1), realisations=5, recorder=rec)
 
     gv = rec.generation_view()
-    assert len(gv.all_player_records()) == 15               # 3 players x 5 realisations
+    assert len(gv.all_player_records()) == 15  # 3 players x 5 realisations
     assert len(gv.all_realisation_logs()) == 5
     assert all(log.environment_stats == {"ok": True} for log in gv.all_realisation_logs())
     # short-term player memory populated too
@@ -97,8 +102,9 @@ class AgentIdIsPlayerIdBattlefield(FakeBattlefield):
 
     def run(self, model, steps: int) -> dict:
         return {
-            "agents": {p.player_id: {"action": Action.HAWK, "raw_payoff": 2.0}
-                       for p in model.placements},
+            "agents": {
+                p.player_id: {"action": Action.HAWK, "raw_payoff": 2.0} for p in model.placements
+            },
             "environment_stats": {},
         }
 
@@ -116,8 +122,10 @@ class UnknownAgentBattlefield(FakeBattlefield):
     """Emits an outcome for an agent that maps to no known player."""
 
     def run(self, model, steps: int) -> dict:
-        agents = {p.location: {"player_id": p.player_id, "action": Action.HAWK, "raw_payoff": 1.0}
-                  for p in model.placements}
+        agents = {
+            p.location: {"player_id": p.player_id, "action": Action.HAWK, "raw_payoff": 1.0}
+            for p in model.placements
+        }
         agents["ghost"] = {"player_id": "nobody", "action": Action.DOVE, "raw_payoff": 9.0}
         return {"agents": agents, "environment_stats": {}}
 

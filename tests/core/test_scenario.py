@@ -1,4 +1,5 @@
 """Coverage for the Scenario / Environment / Arbiter abstract layer."""
+
 from __future__ import annotations
 
 import random

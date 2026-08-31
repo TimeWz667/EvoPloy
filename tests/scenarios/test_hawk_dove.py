@@ -1,20 +1,23 @@
 """Integration test for HawkDoveScenario on NetworkXBattlefield."""
+
 from __future__ import annotations
 
 import networkx as nx
 
-from evoploy.core.allocator import FixedAllocator
-from evoploy.core.player import Player
-from evoploy.records.recorder import MetaRecorder
 from evoploy.adapters.networkx_adapter import NetworkXBattlefield
-from evoploy.games.hawk_dove_game import Action
+from evoploy.core.allocator import FixedAllocator
 from evoploy.core.deployment import AgentPlacement
+from evoploy.core.player import Player
+from evoploy.games.hawk_dove_game import Action
+from evoploy.records.recorder import MetaRecorder
 from evoploy.scenarios.hawk_dove import HawkDoveArbiter, HawkDoveEnvironment, HawkDoveScenario
 from evoploy.strategies.hawk_dove_strategies import AlwaysDove, AlwaysHawk, Rational
 
 
 def _scenario(n):
-    return HawkDoveScenario(graph_factory=lambda seed: nx.watts_strogatz_graph(n, 4, 0.1, seed=seed))
+    return HawkDoveScenario(
+        graph_factory=lambda seed: nx.watts_strogatz_graph(n, 4, 0.1, seed=seed)
+    )
 
 
 def test_run_records_expected_counts():
@@ -45,7 +48,9 @@ def test_always_hawk_beats_always_dove_head_to_head():
     bf = NetworkXBattlefield(
         scenario=HawkDoveScenario(graph_factory=lambda seed: nx.path_graph(2)), seed=1
     )
-    bf.deploy(players, capacity=2, allocator=FixedAllocator(1), steps=1, realisations=3, recorder=rec)
+    bf.deploy(
+        players, capacity=2, allocator=FixedAllocator(1), steps=1, realisations=3, recorder=rec
+    )
     for p in players:
         p.advance_generation()
 
@@ -71,14 +76,14 @@ def test_environment_perceive_and_stats_after_advance():
 def test_arbiter_skips_edges_with_a_missing_claim():
     from evoploy.games.hawk_dove_game import V
 
-    graph = nx.path_graph(4)                    # nodes 0-1-2-3
+    graph = nx.path_graph(4)  # nodes 0-1-2-3
     arbiter = HawkDoveArbiter(graph)
     arbiter.submit_claim(0, Action.HAWK)
     arbiter.submit_claim(1, Action.DOVE)
     # nodes 2 and 3 never submit -> edges (1,2) and (2,3) are skipped
     arbiter.resolve(environment=None)
-    assert arbiter.payoff_for(0, None) == V      # from the one resolved edge (0,1)
-    assert arbiter.payoff_for(3, None) == 0.0    # unclaimed node earns nothing
+    assert arbiter.payoff_for(0, None) == V  # from the one resolved edge (0,1)
+    assert arbiter.payoff_for(3, None) == 0.0  # unclaimed node earns nothing
 
 
 def test_rational_falls_back_without_perception():
@@ -87,8 +92,12 @@ def test_rational_falls_back_without_perception():
     players = [Player(player_id=f"p{i}", strategy=Rational()) for i in range(3)]
     rec = MetaRecorder()
     bf = NetworkXBattlefield(scenario=scenario, seed=5)
-    bf.deploy(players, capacity=3, allocator=FixedAllocator(1), steps=1, realisations=1, recorder=rec)
+    bf.deploy(
+        players, capacity=3, allocator=FixedAllocator(1), steps=1, realisations=1, recorder=rec
+    )
 
-    actions = {r.action[0] if isinstance(r.action, list) else r.action
-               for r in rec.generation_view().all_player_records()}
+    actions = {
+        r.action[0] if isinstance(r.action, list) else r.action
+        for r in rec.generation_view().all_player_records()
+    }
     assert actions <= {Action.HAWK, Action.DOVE}

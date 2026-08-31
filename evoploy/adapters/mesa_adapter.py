@@ -13,6 +13,7 @@ Mesa's own self.random governs scheduling/shuffle order only (seeded from
 dynamics_seed). The Environment gets its own plain random.Random (env_seed),
 fully decoupled from Mesa internals.
 """
+
 from __future__ import annotations
 
 import random
@@ -29,7 +30,7 @@ class PlayerAgent(Agent):
     def __init__(self, model, player, placement):
         super().__init__(model)
         self.player = player
-        self.placement = placement          # fixed location/neighbors for this generation
+        self.placement = placement  # fixed location/neighbors for this generation
         self.action_trajectory: list = []
         self.cumulative_raw_payoff: float = 0.0
 
@@ -39,7 +40,8 @@ class PlayerAgent(Agent):
 
         perception = (
             self.model.environment.perceive(self.placement)
-            if getattr(strategy, "requires_perception", True) else {}
+            if getattr(strategy, "requires_perception", True)
+            else {}
         )
         try:
             strategy.estimate_utility(perception, self.player.traits, history)
@@ -57,8 +59,14 @@ class PlayerAgent(Agent):
 class SharedEnvironmentModel(Model):
     """Scenario-agnostic: works for epidemics, markets, commons, anything."""
 
-    def __init__(self, deployment: DeploymentSpec, scenario, player_lookup: dict,
-                 env_seed=None, dynamics_seed=None):
+    def __init__(
+        self,
+        deployment: DeploymentSpec,
+        scenario,
+        player_lookup: dict,
+        env_seed=None,
+        dynamics_seed=None,
+    ):
         super().__init__(rng=dynamics_seed)
         self.dynamics_seed = dynamics_seed
 

@@ -5,6 +5,7 @@ players. Three strategies: deterministic fixed count, uniform random
 (min 1), and payoff-weighted random (min 1, weighted by the previous
 generation's mean payoff).
 """
+
 from __future__ import annotations
 
 import random
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
 
 class InstanceAllocator(ABC):
     @abstractmethod
-    def allocate(self, players: list["Player"], capacity: int) -> dict:
+    def allocate(self, players: list[Player], capacity: int) -> dict:
         """Return {player_id: n_instances}. Implementations keep sum <= capacity."""
         raise NotImplementedError
 

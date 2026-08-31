@@ -1,4 +1,5 @@
 """Tests for evoploy.data.loader.load_data_offset."""
+
 from __future__ import annotations
 
 import json

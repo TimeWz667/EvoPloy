@@ -9,6 +9,7 @@ is a plain helper paired with a bespoke Battlefield
 (adapters.sir_mesa_adapter.SIRBattlefield). The lesson: write a custom
 Battlefield when a scenario doesn't fit the generic contract.
 """
+
 from __future__ import annotations
 
 import networkx as nx
@@ -62,14 +63,13 @@ class SIRLatticeScenario:
         committed_actions: dict[int, Action] = {}
         for placement in placements:
             player = player_by_id[placement.player_id]
-            neighbor_player_ids = [node_to_player_id[n] for n in placement.neighbor_ids]
-            neighbor_actions = [last_action[pid] for pid in neighbor_player_ids if pid in last_action]
+            neighbor_ids = [node_to_player_id[n] for n in placement.neighbor_ids]
+            neighbor_actions = [last_action[pid] for pid in neighbor_ids if pid in last_action]
 
             perception: dict = {}
             if neighbor_actions:
-                perception["neighbor_vax_rate"] = (
-                    sum(1 for a in neighbor_actions if a is Action.VACCINATE) / len(neighbor_actions)
-                )
+                vaccinated = sum(1 for a in neighbor_actions if a is Action.VACCINATE)
+                perception["neighbor_vax_rate"] = vaccinated / len(neighbor_actions)
 
             action = player.strategy.decide(perception, player.traits, player.visible_history())
             committed_actions[placement.location] = action

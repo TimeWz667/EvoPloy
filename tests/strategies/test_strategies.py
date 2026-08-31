@@ -1,9 +1,8 @@
 """Exhaustive coverage of every shipped Strategy: estimate_utility, decide, mutate."""
+
 from __future__ import annotations
 
 import random
-
-import pytest
 
 from evoploy.games.hawk_dove_game import Action as HD
 from evoploy.games.sir_game import Action as SIR
@@ -45,9 +44,9 @@ def test_random_choice_bounds_and_mutation():
 
 def test_rational_best_responds_and_falls_back():
     r = Rational()
-    assert r.decide({"neighbor_hawk_rate": 0.0}, {}, []) is HD.HAWK   # dove-heavy -> hawk
-    assert r.decide({"neighbor_hawk_rate": 1.0}, {}, []) is HD.DOVE   # hawk-heavy -> dove
-    assert r.decide({}, {}, []) in (HD.HAWK, HD.DOVE)                 # no perception -> coin flip
+    assert r.decide({"neighbor_hawk_rate": 0.0}, {}, []) is HD.HAWK  # dove-heavy -> hawk
+    assert r.decide({"neighbor_hawk_rate": 1.0}, {}, []) is HD.DOVE  # hawk-heavy -> dove
+    assert r.decide({}, {}, []) in (HD.HAWK, HD.DOVE)  # no perception -> coin flip
     assert r.estimate_utility({"neighbor_hawk_rate": 0.5}, {}, []) > 0.0
 
 
@@ -69,7 +68,7 @@ def test_free_rider_threshold_logic_and_mutation():
     fr = FreeRider(threshold=0.5)
     assert fr.decide({"neighbor_vax_rate": 0.1}, {}, []) is SIR.VACCINATE
     assert fr.decide({"neighbor_vax_rate": 0.9}, {}, []) is SIR.NO_VACCINATE
-    assert fr.decide({}, {}, []) in (SIR.VACCINATE, SIR.NO_VACCINATE)   # no perception
+    assert fr.decide({}, {}, []) in (SIR.VACCINATE, SIR.NO_VACCINATE)  # no perception
     assert fr.estimate_utility({}, {}, []) == 0.0
 
     for _ in range(200):

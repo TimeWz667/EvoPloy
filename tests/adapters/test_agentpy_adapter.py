@@ -1,4 +1,5 @@
 """Coverage for the AgentpyBattlefield stub."""
+
 from __future__ import annotations
 
 import pytest

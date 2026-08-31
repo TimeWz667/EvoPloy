@@ -1,13 +1,14 @@
 """Tests for the generic MesaBattlefield three-phase adapter."""
+
 from __future__ import annotations
 
 import random
 
+from evoploy.adapters.mesa_adapter import MesaBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.strategy import Strategy
 from evoploy.records.recorder import MetaRecorder
-from evoploy.adapters.mesa_adapter import MesaBattlefield
 from evoploy.scenarios.epidemic import EpidemicScenario
 
 
@@ -45,8 +46,13 @@ def _players(strategies):
 
 def _scenario():
     return EpidemicScenario(
-        config={"population": 40, "initial_infected": 2, "initial_resources": 6.0,
-                "beta": 0.2, "gamma": 0.4}
+        config={
+            "population": 40,
+            "initial_infected": 2,
+            "initial_resources": 6.0,
+            "beta": 0.2,
+            "gamma": 0.4,
+        }
     )
 
 
@@ -54,7 +60,9 @@ def test_runs_and_writes_outcome_contract():
     rec = MetaRecorder()
     players = _players([ConstantClaim(random.Random(i).uniform(0.5, 2.0)) for i in range(6)])
     bf = MesaBattlefield(scenario=_scenario(), seed=3)
-    bf.deploy(players, capacity=6, allocator=FixedAllocator(1), steps=8, realisations=2, recorder=rec)
+    bf.deploy(
+        players, capacity=6, allocator=FixedAllocator(1), steps=8, realisations=2, recorder=rec
+    )
 
     gv = rec.generation_view()
     assert len(gv.all_player_records()) == 12
@@ -81,15 +89,22 @@ def test_estimate_utility_notimplemented_is_swallowed():
     players = _players([EstimateNotImplemented(1.0), ConstantClaim(1.0), ConstantClaim(1.0)])
     bf = MesaBattlefield(scenario=_scenario(), seed=2)
     rec = MetaRecorder()
-    bf.deploy(players, capacity=3, allocator=FixedAllocator(1), steps=4, realisations=1, recorder=rec)
+    bf.deploy(
+        players, capacity=3, allocator=FixedAllocator(1), steps=4, realisations=1, recorder=rec
+    )
     assert len(rec.generation_view().all_player_records()) == 3
 
 
 def test_run_exhausts_step_budget_when_not_terminal():
     # a hot epidemic that will still be running after just 2 steps
     scenario = EpidemicScenario(
-        config={"population": 60, "initial_infected": 10, "initial_resources": 0.0,
-                "beta": 0.6, "gamma": 0.01}
+        config={
+            "population": 60,
+            "initial_infected": 10,
+            "initial_resources": 0.0,
+            "beta": 0.6,
+            "gamma": 0.01,
+        }
     )
     players = _players([ConstantClaim(0.0) for _ in range(4)])
     rec = MetaRecorder()
@@ -97,7 +112,7 @@ def test_run_exhausts_step_budget_when_not_terminal():
         players, capacity=4, allocator=FixedAllocator(1), steps=2, realisations=1, recorder=rec
     )
     (log,) = rec.generation_view().all_realisation_logs()
-    assert log.environment_stats["compartments"]["I"] > 0     # did not terminate early
+    assert log.environment_stats["compartments"]["I"] > 0  # did not terminate early
 
 
 def test_deterministic_under_same_seed():
@@ -105,7 +120,12 @@ def test_deterministic_under_same_seed():
         players = _players([ConstantClaim(1.0) for _ in range(5)])
         rec = MetaRecorder()
         bf = MesaBattlefield(scenario=_scenario(), seed=7)
-        bf.deploy(players, capacity=5, allocator=FixedAllocator(1), steps=6, realisations=2, recorder=rec)
-        return [log.environment_stats["compartments"] for log in rec.generation_view().all_realisation_logs()]
+        bf.deploy(
+            players, capacity=5, allocator=FixedAllocator(1), steps=6, realisations=2, recorder=rec
+        )
+        return [
+            log.environment_stats["compartments"]
+            for log in rec.generation_view().all_realisation_logs()
+        ]
 
     assert run() == run()

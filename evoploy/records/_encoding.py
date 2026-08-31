@@ -6,6 +6,7 @@ an Enum as its ``.value`` -- lossless for the shipped games, whose values
 are plain strings. Round-tripping back to the Enum object is intentionally
 NOT attempted here; callers that need the object keep their own decoder.
 """
+
 from __future__ import annotations
 
 import json

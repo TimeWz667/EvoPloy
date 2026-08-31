@@ -1,4 +1,5 @@
 """Coverage for the deployment dataclasses."""
+
 from __future__ import annotations
 
 from evoploy.core.deployment import AgentPlacement, DeploymentSpec
@@ -20,6 +21,7 @@ def test_deployment_spec_committed_actions_defaults_empty():
 
 
 def test_deployment_spec_accepts_committed_actions():
-    spec = DeploymentSpec(placements=[], initial_resources={}, layout_seed=None,
-                          committed_actions={0: "V", 1: "N"})
+    spec = DeploymentSpec(
+        placements=[], initial_resources={}, layout_seed=None, committed_actions={0: "V", 1: "N"}
+    )
     assert spec.committed_actions == {0: "V", 1: "N"}

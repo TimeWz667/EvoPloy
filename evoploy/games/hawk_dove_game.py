@@ -1,4 +1,5 @@
 """Classic Hawk-Dove game mechanics: the Action enum and payoff matrix."""
+
 from __future__ import annotations
 
 from enum import Enum
@@ -9,8 +10,8 @@ class Action(Enum):
     DOVE = "Dove"
 
 
-V = 2.0   # value of the contested resource
-C = 4.0   # cost of injury when two Hawks fight
+V = 2.0  # value of the contested resource
+C = 4.0  # cost of injury when two Hawks fight
 # Analytical ESS (mixed-strategy hawk probability) for reference: V / C = 0.5
 
 _PAYOFF_TABLE = {

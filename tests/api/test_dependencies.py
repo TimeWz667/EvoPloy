@@ -1,4 +1,5 @@
 """Coverage for api.dependencies backend selection and view wiring."""
+
 from __future__ import annotations
 
 import pytest
@@ -42,7 +43,7 @@ def test_get_recorder_and_generation_view():
     recorder = MetaRecorder()
 
     class _App:
-        class state:  # noqa: N801 - mimic Starlette app.state
+        class state:
             pass
 
     class _Request:

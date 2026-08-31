@@ -6,6 +6,7 @@ AlwaysHawk / AlwaysDove / RandomChoice ignore the environment entirely
 them. Rational needs perception -- it best-responds to the observed
 neighbor hawk-rate.
 """
+
 from __future__ import annotations
 
 import random
@@ -36,6 +37,7 @@ class AlwaysDove(Strategy):
 
 class RandomChoice(Strategy):
     """Plays Hawk with fixed probability p, regardless of the environment."""
+
     requires_perception = False
 
     def __init__(self, p: float = 0.5):
@@ -57,6 +59,7 @@ class Rational(Strategy):
     from the prior realisation this generation). Falls back to a coin flip
     when perception is unavailable (e.g. the very first realisation).
     """
+
     requires_perception = True
 
     def estimate_utility(self, perception, traits, history) -> float:

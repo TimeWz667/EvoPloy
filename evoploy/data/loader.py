@@ -14,12 +14,13 @@ composes with the base utility function.
 Supported formats: ``.json`` (list of objects or {key: value} mapping) and
 ``.csv`` (header row required).
 """
+
 from __future__ import annotations
 
 import csv
 import json
 import os
-from typing import Callable
+from collections.abc import Callable
 
 
 def load_data_offset(source_path: str, mapping_config: dict) -> Callable[[dict], float]:

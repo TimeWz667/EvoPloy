@@ -1,4 +1,5 @@
 """Coverage for the game-mechanics modules."""
+
 from __future__ import annotations
 
 import pytest
@@ -18,8 +19,10 @@ def test_payoff_table_symmetry_and_values():
 
 @pytest.mark.parametrize("rate", [0.0, 0.5, 1.0])
 def test_expected_payoff_matches_manual_mix(rate):
-    manual = rate * hd.hawk_dove_payoff(hd.Action.HAWK, hd.Action.HAWK)[0] \
+    manual = (
+        rate * hd.hawk_dove_payoff(hd.Action.HAWK, hd.Action.HAWK)[0]
         + (1 - rate) * hd.hawk_dove_payoff(hd.Action.HAWK, hd.Action.DOVE)[0]
+    )
     assert hd.expected_payoff(hd.Action.HAWK, rate) == pytest.approx(manual)
 
 
@@ -28,7 +31,9 @@ def test_realized_cost_combinations():
     assert sir.realized_cost(sir.Action.NO_VACCINATE, False) == 0.0
     assert sir.realized_cost(sir.Action.VACCINATE, False) == -sir.COST_VACCINATION
     assert sir.realized_cost(sir.Action.NO_VACCINATE, True) == -sir.COST_INFECTION
-    assert sir.realized_cost(sir.Action.VACCINATE, True) == -(sir.COST_VACCINATION + sir.COST_INFECTION)
+    assert sir.realized_cost(sir.Action.VACCINATE, True) == -(
+        sir.COST_VACCINATION + sir.COST_INFECTION
+    )
 
 
 def test_expected_cost_bounds():

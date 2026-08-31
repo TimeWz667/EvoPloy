@@ -3,6 +3,7 @@ PickleSerializer: preserves dataclass types exactly -- use for internal
 archive/restore, not for cross-language or long-term format stability
 (use JSONSerializer for that).
 """
+
 from __future__ import annotations
 
 import pickle

@@ -7,6 +7,7 @@ Mesa model from those fixed actions and run() executes the epidemic to
 completion. Mesa manages scheduling/execution only; utility (cost)
 calculation happens afterward, outside Mesa.
 """
+
 from __future__ import annotations
 
 from mesa import Agent, Model
@@ -83,6 +84,7 @@ class SIRBattlefield(Battlefield):
                 break
             model.step()
 
+        infected = sum(1 for a in model.sir_agents if a.was_infected)
         return {
             "agents": {
                 agent.pos: {
@@ -92,7 +94,5 @@ class SIRBattlefield(Battlefield):
                 }
                 for agent in model.sir_agents
             },
-            "environment_stats": {
-                "infection_rate": sum(1 for a in model.sir_agents if a.was_infected) / len(model.sir_agents),
-            },
+            "environment_stats": {"infection_rate": infected / len(model.sir_agents)},
         }

@@ -2,6 +2,7 @@
 StorageBackend: common interface implemented by every persistence option
 (in-memory, SQLite; SQLAlchemy/Mongo are optional-dependency stubs).
 """
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod

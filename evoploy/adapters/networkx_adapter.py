@@ -12,6 +12,7 @@ Three-phase step, matching MesaBattlefield:
 Agents are keyed by ``placement.location`` (the graph node), so node-keyed
 arbiters resolve correctly.
 """
+
 from __future__ import annotations
 
 import random
@@ -36,7 +37,8 @@ class PlainAgent:
 
         perception = (
             environment.perceive(self.placement)
-            if getattr(strategy, "requires_perception", True) else {}
+            if getattr(strategy, "requires_perception", True)
+            else {}
         )
         try:
             strategy.estimate_utility(perception, self.player.traits, history)
@@ -54,8 +56,14 @@ class PlainAgent:
 class PlainModel:
     """The non-Mesa equivalent of SharedEnvironmentModel -- no Mesa dependency."""
 
-    def __init__(self, deployment: DeploymentSpec, scenario, player_lookup: dict,
-                 env_seed=None, dynamics_seed=None):
+    def __init__(
+        self,
+        deployment: DeploymentSpec,
+        scenario,
+        player_lookup: dict,
+        env_seed=None,
+        dynamics_seed=None,
+    ):
         self.dynamics_rng = random.Random(dynamics_seed)
         scenario_rng = random.Random(env_seed)
 

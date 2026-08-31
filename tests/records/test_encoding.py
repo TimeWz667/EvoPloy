@@ -1,4 +1,5 @@
 """Coverage for records._encoding."""
+
 from __future__ import annotations
 
 from enum import Enum

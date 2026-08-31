@@ -7,6 +7,7 @@ while embedded in the same environment instance.
 Kept intentionally simple -- a template for new scenarios, not a
 research-grade epidemic model.
 """
+
 from __future__ import annotations
 
 import random
@@ -129,7 +130,9 @@ class EpidemicScenario(Scenario):
             layout_seed=seed,
         )
 
-    def build_environment(self, deployment: DeploymentSpec, rng: random.Random) -> EpidemicEnvironment:
+    def build_environment(
+        self, deployment: DeploymentSpec, rng: random.Random
+    ) -> EpidemicEnvironment:
         return EpidemicEnvironment(self.config, rng)
 
     def build_arbiter(self) -> ProportionalArbiter:

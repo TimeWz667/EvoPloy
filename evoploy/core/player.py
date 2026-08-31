@@ -3,12 +3,14 @@ Player: holds a persistent strategy, traits, a utility function, and
 short-term memory (current + last generation only). Long-term history
 lives in the MetaRecorder, never here.
 """
+
 from __future__ import annotations
 
 import statistics
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from evoploy.core.strategy import Strategy
@@ -17,10 +19,11 @@ if TYPE_CHECKING:
 @dataclass
 class PlayerRecord:
     """One logged realisation outcome for this player (short-term, in-memory)."""
+
     generation: int
     realisation_id: str
     action: Any
-    payoff: float                # utility, post calculate_utility()
+    payoff: float  # utility, post calculate_utility()
     agent_ids: list
     context: dict = field(default_factory=dict)
 
@@ -28,15 +31,15 @@ class PlayerRecord:
 class Player:
     def __init__(
         self,
-        strategy: "Strategy",
+        strategy: Strategy,
         traits: dict | None = None,
-        utility_fn: Optional[Callable[[float, dict], float]] = None,
-        data_offset: Optional[Callable[[dict], float]] = None,
+        utility_fn: Callable[[float, dict], float] | None = None,
+        data_offset: Callable[[dict], float] | None = None,
         player_id: str | None = None,
-        recorder: Optional[object] = None,
+        recorder: object | None = None,
     ):
         self.id = player_id or str(uuid.uuid4())
-        self.strategy = strategy                 # persists for the player's lifetime
+        self.strategy = strategy  # persists for the player's lifetime
         self.traits = traits or {}
         self.utility_fn = utility_fn or (lambda raw_payoff, traits: raw_payoff)
         self.data_offset = data_offset
@@ -44,7 +47,7 @@ class Player:
 
         self.generation: int = 0
         self._current_gen_records: list[PlayerRecord] = []
-        self._last_gen_records: list[PlayerRecord] = []   # completed gen, visible to strategy
+        self._last_gen_records: list[PlayerRecord] = []  # completed gen, visible to strategy
 
     # ------------------------------------------------------------------ utility
     def calculate_utility(self, raw_payoff: float) -> float:

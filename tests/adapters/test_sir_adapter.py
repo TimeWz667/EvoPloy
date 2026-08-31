@@ -1,11 +1,12 @@
 """Integration smoke test for the bespoke SIRBattlefield."""
+
 from __future__ import annotations
 
+from evoploy.adapters.sir_mesa_adapter import SIRBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
+from evoploy.games.sir_game import COST_VACCINATION, Action
 from evoploy.records.recorder import MetaRecorder
-from evoploy.adapters.sir_mesa_adapter import SIRBattlefield
-from evoploy.games.sir_game import Action, COST_VACCINATION
 from evoploy.scenarios.sir_lattice import SIRLatticeScenario
 from evoploy.strategies.vaccination_strategies import (
     AntiVax,

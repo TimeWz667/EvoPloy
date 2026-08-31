@@ -1,13 +1,12 @@
 """Coverage for the Mesa-free NetworkXBattlefield adapter internals."""
+
 from __future__ import annotations
 
-import random
-
+from evoploy.adapters.networkx_adapter import NetworkXBattlefield, PlainAgent, PlainModel
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.strategy import Strategy
 from evoploy.records.recorder import MetaRecorder
-from evoploy.adapters.networkx_adapter import NetworkXBattlefield, PlainAgent, PlainModel
 from evoploy.scenarios.epidemic import EpidemicScenario
 
 
@@ -38,8 +37,13 @@ def _players(strategies):
 
 
 def _epidemic(**over):
-    cfg = {"population": 24, "initial_infected": 2, "initial_resources": 5.0,
-           "beta": 0.05, "gamma": 0.6}
+    cfg = {
+        "population": 24,
+        "initial_infected": 2,
+        "initial_resources": 5.0,
+        "beta": 0.05,
+        "gamma": 0.6,
+    }
     cfg.update(over)
     return EpidemicScenario(cfg)
 
@@ -63,7 +67,9 @@ def test_run_breaks_early_on_terminal_environment():
     players = _players([Claim(0.0) for _ in range(5)])
     rec = MetaRecorder()
     bf = NetworkXBattlefield(scenario=_epidemic(initial_resources=0.0), seed=3)
-    bf.deploy(players, capacity=5, allocator=FixedAllocator(1), steps=500, realisations=1, recorder=rec)
+    bf.deploy(
+        players, capacity=5, allocator=FixedAllocator(1), steps=500, realisations=1, recorder=rec
+    )
 
     (log,) = rec.generation_view().all_realisation_logs()
     assert log.environment_stats["compartments"]["I"] == 0
@@ -77,4 +83,6 @@ def test_plain_model_and_agent_direct_use():
     model = PlainModel(deployment, scenario, lookup, env_seed=0, dynamics_seed=0)
     assert all(isinstance(a, PlainAgent) for a in model.agents)
     model.step()
-    assert any(a.cumulative_raw_payoff != 0.0 for a in model.agents) or True  # step ran without error
+    assert (
+        any(a.cumulative_raw_payoff != 0.0 for a in model.agents) or True
+    )  # step ran without error

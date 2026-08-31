@@ -1,4 +1,5 @@
 """Coverage for the storage-backend interface and its edge branches."""
+
 from __future__ import annotations
 
 import pytest
@@ -85,10 +86,13 @@ def test_storage_backend_is_abstract():
         StorageBackend()
 
 
-@pytest.mark.parametrize("factory", [
-    lambda: SQLAlchemyBackend("postgresql://x"),
-    lambda: MongoBackend(),
-])
+@pytest.mark.parametrize(
+    "factory",
+    [
+        lambda: SQLAlchemyBackend("postgresql://x"),
+        lambda: MongoBackend(),
+    ],
+)
 def test_optional_backends_not_implemented(factory):
     with pytest.raises(NotImplementedError):
         factory()

@@ -1,4 +1,5 @@
 """Tests for the access-scoped record views."""
+
 from __future__ import annotations
 
 import pytest
@@ -10,8 +11,14 @@ from evoploy.records.views import BattlefieldView, GenerationView, PlayerView
 
 def _pr(player_id, generation, realisation_id, utility=1.0) -> PlayerRecord:
     return PlayerRecord(
-        player_id=player_id, generation=generation, realisation_id=realisation_id,
-        action="X", raw_payoff=utility, utility=utility, agent_ids=[player_id], context={},
+        player_id=player_id,
+        generation=generation,
+        realisation_id=realisation_id,
+        action="X",
+        raw_payoff=utility,
+        utility=utility,
+        agent_ids=[player_id],
+        context={},
     )
 
 
@@ -21,9 +28,7 @@ def backend() -> InMemoryBackend:
     b.insert_player_record(_pr("alice", 0, "r0"))
     b.insert_player_record(_pr("alice", 1, "r1"))
     b.insert_player_record(_pr("bob", 1, "r1"))
-    b.insert_realisation_log(
-        RealisationLog("r1", 1, 10, 11, ["alice", "bob"], {"hawk_rate": 0.5})
-    )
+    b.insert_realisation_log(RealisationLog("r1", 1, 10, 11, ["alice", "bob"], {"hawk_rate": 0.5}))
     return b
 
 

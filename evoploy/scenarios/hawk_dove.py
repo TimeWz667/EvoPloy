@@ -12,6 +12,7 @@ persists for the whole simulation) and the Environment reads/writes it
 through a reference. Deliberate and scenario-specific -- most scenarios
 won't need it.
 """
+
 from __future__ import annotations
 
 import random
@@ -28,9 +29,7 @@ class HawkDoveEnvironment(Environment):
         self._last_action = last_action_ref
 
     def perceive(self, placement: AgentPlacement) -> dict:
-        observed = [
-            self._last_action[n] for n in placement.neighbor_ids if n in self._last_action
-        ]
+        observed = [self._last_action[n] for n in placement.neighbor_ids if n in self._last_action]
         if not observed:
             return {}
         hawk_rate = sum(1 for a in observed if a is Action.HAWK) / len(observed)
@@ -68,7 +67,7 @@ class HawkDoveArbiter(Arbiter):
             payoffs[u] += pu
             payoffs[v] += pv
         self._payoffs = payoffs
-        aggregated = dict(self._claims)   # this round's actions, for Environment.advance()
+        aggregated = dict(self._claims)  # this round's actions, for Environment.advance()
         self._claims = {}
         return aggregated
 
@@ -81,11 +80,11 @@ class HawkDoveScenario(Scenario):
         """graph_factory(seed) -> networkx.Graph, e.g. a Watts-Strogatz builder."""
         self.graph_factory = graph_factory
         self.graph = None
-        self._last_action: dict = {}   # persists across realisations THIS generation
+        self._last_action: dict = {}  # persists across realisations THIS generation
 
     def build_deployment(self, player_agent_specs, capacity, seed=None) -> DeploymentSpec:
         self.graph = self.graph_factory(seed)
-        self._last_action = {}          # reset at the start of each new generation
+        self._last_action = {}  # reset at the start of each new generation
 
         placements = []
         node_iter = iter(self.graph.nodes)
@@ -102,7 +101,9 @@ class HawkDoveScenario(Scenario):
                 )
         return DeploymentSpec(placements=placements, initial_resources={}, layout_seed=seed)
 
-    def build_environment(self, deployment: DeploymentSpec, rng: random.Random) -> HawkDoveEnvironment:
+    def build_environment(
+        self, deployment: DeploymentSpec, rng: random.Random
+    ) -> HawkDoveEnvironment:
         return HawkDoveEnvironment(last_action_ref=self._last_action)
 
     def build_arbiter(self) -> HawkDoveArbiter:

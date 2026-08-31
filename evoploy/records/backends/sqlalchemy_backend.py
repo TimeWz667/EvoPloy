@@ -4,6 +4,7 @@ SQLAlchemyBackend: generic backend for any SQLAlchemy-supported engine
 release -- use SQLiteBackend for persistence, or contribute an
 implementation. Kept here so the interface is discoverable.
 """
+
 from __future__ import annotations
 
 from evoploy.records.backends.base import StorageBackend

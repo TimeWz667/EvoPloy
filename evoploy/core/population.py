@@ -9,12 +9,14 @@ imitation with mutation. It only fires when a strategy_registry is
 supplied; otherwise Population is a passive container and the caller
 evolves the population however it likes.
 """
+
 from __future__ import annotations
 
 import copy
 import random
 import statistics
-from typing import Callable, TYPE_CHECKING
+from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from evoploy.core.player import Player
@@ -27,9 +29,9 @@ _EPS = 1e-6
 class Population:
     def __init__(
         self,
-        players: list["Player"],
-        recorder: "MetaRecorder",
-        strategy_registry: list[Callable[[], "Strategy"]] | None = None,
+        players: list[Player],
+        recorder: MetaRecorder,
+        strategy_registry: list[Callable[[], Strategy]] | None = None,
         rng: random.Random | None = None,
         base_mutation_rate: float = 0.02,
     ):
@@ -59,7 +61,7 @@ class Population:
             }
         return summary
 
-    def multi_generation_trend(self, player: "Player", window: int = 5) -> dict:
+    def multi_generation_trend(self, player: Player, window: int = 5) -> dict:
         """
         Least-squares slope ("trend") and stdev ("volatility") of the
         player's per-generation mean payoff over the last ``window``
@@ -79,7 +81,7 @@ class Population:
         trend = _slope(list(range(len(means))), means) if len(means) > 1 else 0.0
         return {"trend": trend, "volatility": volatility}
 
-    def adapt_mutation_rate(self, player: "Player", base_rate: float) -> float:
+    def adapt_mutation_rate(self, player: Player, base_rate: float) -> float:
         """Raise the mutation rate for players on a declining / volatile streak."""
         signal = self.multi_generation_trend(player)
         factor = 1.0 + max(0.0, -signal["trend"]) + signal["volatility"]
@@ -98,7 +100,7 @@ class Population:
         min_payoff = min(payoffs)
         weights = [(pf - min_payoff) + _EPS for pf in payoffs]
 
-        new_strategies: list["Strategy"] = []
+        new_strategies: list[Strategy] = []
         for player in self.players:
             rate = self.adapt_mutation_rate(player, self.base_mutation_rate)
             if self.rng.random() < rate:
@@ -109,7 +111,7 @@ class Population:
                 clone.mutate(self.rng)
                 new_strategies.append(clone)
 
-        for player, strategy in zip(self.players, new_strategies):
+        for player, strategy in zip(self.players, new_strategies, strict=True):
             player.strategy = strategy
 
     def advance_generation(self) -> None:
@@ -126,4 +128,4 @@ def _slope(xs: list[float], ys: list[float]) -> float:
     denom = sum((x - mean_x) ** 2 for x in xs)
     if denom == 0:
         return 0.0
-    return sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys)) / denom
+    return sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys, strict=True)) / denom

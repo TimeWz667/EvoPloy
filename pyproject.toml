@@ -25,6 +25,7 @@ agentpy = ["agentpy>=0.1.5"]
 dev = [
     "pytest>=8",
     "pytest-cov",
+    "ruff==0.16.5",
     "httpx",
     "jupyter",
     "nbconvert",
@@ -43,9 +44,29 @@ include = ["evoploy*"]
 testpaths = ["tests"]
 filterwarnings = ["ignore::DeprecationWarning"]
 
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+# tutorials are pedagogical scripts/notebooks; docs is generated HTML
+extend-exclude = [".venv", "docs", "tutorials"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "RET", "SIM", "RUF"]
+ignore = [
+    "SIM105",  # try/except/pass reads clearer than contextlib.suppress here
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501", "B011", "B017"]  # long assert lines are fine in tests
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI dependency-injection markers are called in argument defaults by design
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path"]
+
 [tool.coverage.run]
 source = ["evoploy"]
 branch = true
+relative_files = true
 
 [tool.coverage.report]
 show_missing = true

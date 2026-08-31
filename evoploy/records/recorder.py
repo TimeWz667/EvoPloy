@@ -5,6 +5,7 @@ views (GenerationView, BattlefieldView, PlayerView) rather than exposing
 the backend directly. Also provides archive/restore via pluggable
 Serializer adapters (JSON, pickle).
 """
+
 from __future__ import annotations
 
 from evoploy.records.backends.base import StorageBackend

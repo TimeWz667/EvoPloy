@@ -1,4 +1,5 @@
 """InMemoryBackend: no persistence -- pure Python lists. Fast, gone at exit."""
+
 from __future__ import annotations
 
 from evoploy.records.backends.base import StorageBackend
@@ -18,7 +19,8 @@ class InMemoryBackend(StorageBackend):
 
     def query_player_records(self, player_id=None, generation=None, realisation_id=None):
         return [
-            r for r in self._player_records
+            r
+            for r in self._player_records
             if (player_id is None or r.player_id == player_id)
             and (generation is None or r.generation == generation)
             and (realisation_id is None or r.realisation_id == realisation_id)
@@ -26,7 +28,8 @@ class InMemoryBackend(StorageBackend):
 
     def query_realisation_logs(self, generation=None, realisation_id=None):
         return [
-            log for log in self._realisation_logs
+            log
+            for log in self._realisation_logs
             if (generation is None or log.generation == generation)
             and (realisation_id is None or log.realisation_id == realisation_id)
         ]
