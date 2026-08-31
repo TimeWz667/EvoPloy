@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Evolutionary game theory simulation package"
 readme = "README.md"
 license = "Apache-2.0"
+authors = [{ name = "Chu-Chang Ku", email = "timewz667@gmail.com" }]
 requires-python = ">=3.11"
 dependencies = [
     "mesa>=3.0",
