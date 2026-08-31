@@ -1,0 +1,35 @@
+# Virtualenvs (huge, host-specific)
+.venv/
+venv/
+env/
+
+# VCS / tooling
+.git/
+.gitignore
+.claude/
+
+# Python build / cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Notebook / editor cruft
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Local simulation output
+*.db
+
+# Docker files themselves
+Dockerfile
+.dockerignore
+docker-compose.yml

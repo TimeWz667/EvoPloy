@@ -1,0 +1,55 @@
+[project]
+name = "evoploy"
+version = "0.1.0"
+description = "Evolutionary game theory simulation package"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "mesa>=3.0",
+    "networkx>=3.0",
+    "fastapi",
+    "pydantic>=2",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+sqlalchemy = ["sqlalchemy>=2"]
+mongodb = ["pymongo>=4"]
+agentpy = ["agentpy>=0.1.5"]
+dev = [
+    "pytest>=8",
+    "pytest-cov",
+    "httpx",
+    "jupyter",
+    "nbconvert",
+    "pandas",
+    "matplotlib",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["evoploy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["evoploy"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+]

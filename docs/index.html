@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoPloy documentation</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+         font: 16px/1.55 system-ui, sans-serif; }
+  h1 { margin-bottom: 0.2rem; }
+  .sub { color: #888; margin-top: 0; }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.4rem 0; }
+  code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+  a { color: #2563eb; }
+  @media (prefers-color-scheme: dark) { a { color: #7aa2ff; } }
+</style>
+</head>
+<body>
+<h1>EvoPloy</h1>
+<p class="sub">An evolutionary game theory simulation package in Python.</p>
+
+<p>
+  Populations of players, each with a heritable strategy, repeatedly compete
+  in a game played out on an agent-based &ldquo;battlefield,&rdquo; accumulate
+  payoffs, and evolve across generations. Mesa is the default execution
+  backend; a Mesa-free NetworkX backend ships alongside it.
+</p>
+
+<h2>Start here</h2>
+<ul>
+  <li><a href="GETTING_STARTED.html">Getting Started guide</a> &mdash; the
+      five core concepts, a runnable minimal example, and how to write your
+      own <code>Strategy</code> / <code>Scenario</code>.</li>
+</ul>
+
+<h2>Tutorials</h2>
+<ul>
+  <li><a href="tutorial_01_hawk_dove.html">Tutorial 1 &mdash; Hawk-Dove</a>
+      (<code>NetworkXBattlefield</code>, no Mesa): the standard
+      <code>Scenario</code>/<code>Environment</code>/<code>Arbiter</code>
+      pattern on a small-world network.</li>
+  <li><a href="tutorial_02_sir_vaccination.html">Tutorial 2 &mdash; SIR
+      vaccination</a> (<code>SIRBattlefield</code>, with Mesa): a bespoke
+      Battlefield for once-per-generation commitments and a genuine
+      multi-step epidemic.</li>
+</ul>
+
+<h2>Reference</h2>
+<ul>
+  <li>Result queries over HTTP: <code>uvicorn evoploy.api.app:app</code>
+      (backend selected by the <code>EVOPLOY_BACKEND</code> environment
+      variable).</li>
+  <li>Source: the <code>evoploy</code> package &mdash; <code>core/</code>,
+      <code>records/</code>, <code>adapters/</code>, <code>scenarios/</code>,
+      <code>strategies/</code>, <code>games/</code>, <code>api/</code>.</li>
+</ul>
+</body>
+</html>
