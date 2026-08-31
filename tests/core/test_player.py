@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 from evoploy.core.player import Player
-from evoploy.games.hawk_dove_game import Action
-from evoploy.strategies.hawk_dove_strategies import AlwaysHawk
+from evoploy.examples.hawk_dove import Action, AlwaysHawk
 
 
 def _player(**kw) -> Player:

@@ -23,6 +23,20 @@ An evolutionary game theory simulation package in Python.
 then check out the [tutorials](tutorials/README.md) for two full worked
 examples (Hawk-Dove and SIR vaccination).
 
+## Package layout
+
+The framework and the worked examples are kept separate — nothing under
+`evoploy/` (outside `examples/`) imports from `evoploy.examples`.
+
+| | |
+|---|---|
+| `evoploy.core` | `Player`, `Strategy`, `Scenario`/`Environment`/`Arbiter`, `Battlefield`, `InstanceAllocator`, `Population` |
+| `evoploy.adapters` | generic execution backends: `MesaBattlefield`, `NetworkXBattlefield` |
+| `evoploy.records` | `MetaRecorder`, scoped views, storage backends, serializers |
+| `evoploy.api` | FastAPI transport over `GenerationView` |
+| `evoploy.simulation` | the `Simulation` driver |
+| **`evoploy.examples`** | one self-contained module per worked example: `hawk_dove`, `sir` (game + strategies + scenario + bespoke `SIRBattlefield`), `epidemic` |
+
 ## Code quality
 
 Every push and pull request runs the checks in
@@ -39,9 +53,10 @@ Snapshot (`main`):
 
 | | |
 |---|---:|
-| Tests | 128 passing |
-| Coverage | 100% (1140 statements, 160 branches) |
-| Package code | ~2.4k LOC |
+| Tests | 129 passing |
+| Coverage | 100% (1128 statements, 160 branches) |
+| Framework code | ~1.7k LOC |
+| Examples | ~0.7k LOC |
 | Test code | ~1.8k LOC |
 
 Run the same checks locally:

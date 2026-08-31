@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from evoploy.games.hawk_dove_game import Action
+from evoploy.examples.hawk_dove import Action
 from evoploy.records.backends.memory import InMemoryBackend
 from evoploy.records.backends.sqlite_backend import SQLiteBackend
 from evoploy.records.recorder import MetaRecorder

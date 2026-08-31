@@ -37,6 +37,12 @@ The core install includes `mesa` (the default agent-based modeling
 backend), `networkx` (used by every network-topology scenario, including
 both tutorials), `fastapi`, and `pydantic`.
 
+The framework lives under `evoploy.core` / `evoploy.adapters` /
+`evoploy.records`. The worked examples used below and in the tutorials —
+Hawk-Dove, SIR vaccination, and a toy epidemic — are isolated under
+[`evoploy.examples`](../evoploy/examples), one self-contained module each,
+and nothing in the framework depends on them.
+
 ---
 
 ## The five things you need to know
@@ -75,13 +81,15 @@ A tiny 4-player Hawk-Dove game for 3 generations on the Mesa-free
 `NetworkXBattlefield` backend:
 
 ```python
+import random
 import networkx as nx
 from evoploy.core.player import Player
 from evoploy.core.allocator import FixedAllocator
 from evoploy.records.recorder import MetaRecorder
-from evoploy.strategies.hawk_dove_strategies import AlwaysHawk, AlwaysDove, Rational
-from evoploy.scenarios.hawk_dove import HawkDoveScenario
+from evoploy.examples.hawk_dove import AlwaysHawk, AlwaysDove, Rational, HawkDoveScenario
 from evoploy.adapters.networkx_adapter import NetworkXBattlefield
+
+random.seed(0)   # strategy coin-flips use the stdlib random module (see below)
 
 # 1. A graph_factory builds the fixed network each generation
 def small_ring(seed):
@@ -126,14 +134,14 @@ print("total records:", len(gv.all_player_records()))
 0 bob 0.0
 0 carol 0.0
 0 dave 0.0
-1 alice 4.0
+1 alice 2.5
 1 bob 0.5
-1 carol 3.0
-1 dave 0.5
-2 alice 2.5
-2 bob 0.5
-2 carol 2.5
-2 dave 0.5
+1 carol 1.5
+1 dave -0.5
+2 alice 1.0
+2 bob 1.0
+2 carol 1.0
+2 dave 1.0
 total records: 24
 ```
 
@@ -188,14 +196,14 @@ class MyStrategy(Strategy):
 For games that fit the "everyone submits a claim, an arbiter resolves them"
 pattern, implement `Scenario` (`build_deployment`, `build_environment`,
 `build_arbiter`) and use it with `MesaBattlefield` or `NetworkXBattlefield`.
-See `scenarios/hawk_dove.py` and `scenarios/epidemic.py`.
+See `evoploy/examples/hawk_dove.py` and `evoploy/examples/epidemic.py`.
 
 For games that don't fit — e.g. a multi-step epidemic where the interesting
 decision (vaccinate or not) happens once, up front, before many steps of
 stochastic spread — write a bespoke `Battlefield` subclass instead.
 `Battlefield.deploy()`'s seeding, allocator, and recorder-writing logic is
 reused either way; only `build_deployment`/`build_model`/`run` are
-scenario-specific. See `adapters/sir_mesa_adapter.py`.
+scenario-specific. See the `SIRBattlefield` in `evoploy/examples/sir.py`.
 
 ---
 

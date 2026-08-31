@@ -8,9 +8,8 @@ from evoploy.core.allocator import FixedAllocator
 from evoploy.core.battlefield import Battlefield
 from evoploy.core.deployment import AgentPlacement, DeploymentSpec
 from evoploy.core.player import Player
-from evoploy.games.hawk_dove_game import Action
+from evoploy.examples.hawk_dove import Action, AlwaysHawk
 from evoploy.records.recorder import MetaRecorder
-from evoploy.strategies.hawk_dove_strategies import AlwaysHawk
 
 
 class FakeBattlefield(Battlefield):

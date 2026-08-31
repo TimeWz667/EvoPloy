@@ -6,8 +6,8 @@ from evoploy.adapters.networkx_adapter import NetworkXBattlefield, PlainAgent, P
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.strategy import Strategy
+from evoploy.examples.epidemic import EpidemicScenario
 from evoploy.records.recorder import MetaRecorder
-from evoploy.scenarios.epidemic import EpidemicScenario
 
 
 class Claim(Strategy):

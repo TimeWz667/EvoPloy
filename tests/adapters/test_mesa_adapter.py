@@ -8,8 +8,8 @@ from evoploy.adapters.mesa_adapter import MesaBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.strategy import Strategy
+from evoploy.examples.epidemic import EpidemicScenario
 from evoploy.records.recorder import MetaRecorder
-from evoploy.scenarios.epidemic import EpidemicScenario
 
 
 class ConstantClaim(Strategy):

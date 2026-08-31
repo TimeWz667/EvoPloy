@@ -1,11 +1,10 @@
 """
-EpidemicScenario: a small reference scenario showing how to plug the
-Scenario/Environment/Arbiter interfaces into a disease-outbreak setting
-where players compete for a shared, scarce resource (e.g. vaccine doses)
-while embedded in the same environment instance.
+Epidemic example: a minimal shared-resource scenario.
 
-Kept intentionally simple -- a template for new scenarios, not a
-research-grade epidemic model.
+Players compete for a scarce resource pool (e.g. vaccine doses) while
+embedded in the same environment instance, which runs a textbook discrete
+SIR update. Kept intentionally simple -- a template for writing your own
+``Scenario``/``Environment``/``Arbiter``, not a research-grade model.
 """
 
 from __future__ import annotations

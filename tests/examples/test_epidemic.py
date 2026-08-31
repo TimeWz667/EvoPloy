@@ -1,10 +1,10 @@
-"""Tests for the reference EpidemicScenario."""
+"""Coverage for the reference EpidemicScenario example."""
 
 from __future__ import annotations
 
 import random
 
-from evoploy.scenarios.epidemic import EpidemicScenario
+from evoploy.examples.epidemic import EpidemicScenario
 
 
 def _env(**overrides):
@@ -16,8 +16,7 @@ def _env(**overrides):
         "gamma": 0.6,
     }
     config.update(overrides)
-    scenario = EpidemicScenario(config)
-    return scenario.build_environment(deployment=None, rng=random.Random(0))
+    return EpidemicScenario(config).build_environment(deployment=None, rng=random.Random(0))
 
 
 def test_compartments_conserve_population():
@@ -52,3 +51,10 @@ def test_proportional_arbiter_splits_scarce_pool():
     # claims 6:2 -> scale 6/8 -> a granted 4.5, payoff = 0.9 * 4.5
     assert abs(arbiter.payoff_for("a", env) - 4.5 * 0.9) < 1e-9
     assert abs(arbiter.payoff_for("b", env) - 1.5 * 0.9) < 1e-9
+
+
+def test_perceive_reports_infected_fraction_and_pool():
+    env = _env(initial_resources=5.0)
+    p = env.perceive(placement=None)
+    assert p["resource_pool"] == 5.0
+    assert 0.0 < p["infected_fraction"] < 1.0

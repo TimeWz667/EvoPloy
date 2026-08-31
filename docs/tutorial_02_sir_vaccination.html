@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=748c1967">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43f88177">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7808,7 +7808,7 @@ epidemics via a bespoke <code>SIRBattlefield</code>. Evolved for 20 generations.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8b3f8efc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d63f3657">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7822,7 +7822,7 @@ epidemics via a bespoke <code>SIRBattlefield</code>. Evolved for 20 generations.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f335f224">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fcc3299c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7839,11 +7839,10 @@ epidemics via a bespoke <code>SIRBattlefield</code>. Evolved for 20 generations.
 <span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.core.population</span><span class="w"> </span><span class="kn">import</span> <span class="n">Population</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.records.recorder</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetaRecorder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulation</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.adapters.sir_mesa_adapter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIRBattlefield</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.games.sir_game</span><span class="w"> </span><span class="kn">import</span> <span class="n">COST_INFECTION</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.scenarios.sir_lattice</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIRLatticeScenario</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.strategies.vaccination_strategies</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">RegularVaccinator</span><span class="p">,</span> <span class="n">AntiVax</span><span class="p">,</span> <span class="n">FreeRider</span><span class="p">,</span> <span class="n">RationalVaccinator</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">evoploy.examples.sir</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">COST_INFECTION</span><span class="p">,</span> <span class="n">SIRBattlefield</span><span class="p">,</span> <span class="n">SIRLatticeScenario</span><span class="p">,</span>
+    <span class="n">RegularVaccinator</span><span class="p">,</span> <span class="n">AntiVax</span><span class="p">,</span> <span class="n">FreeRider</span><span class="p">,</span> <span class="n">RationalVaccinator</span><span class="p">,</span>
+<span class="p">)</span>
 
 <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span>  <span class="c1"># strategy coin-flips use the stdlib random module</span>
 <span class="n">ROWS</span> <span class="o">=</span> <span class="n">COLS</span> <span class="o">=</span> <span class="mi">12</span>
@@ -7855,7 +7854,7 @@ epidemics via a bespoke <code>SIRBattlefield</code>. Evolved for 20 generations.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4b5b0538">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8545e061">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8136,7 +8135,7 @@ epidemics via a bespoke <code>SIRBattlefield</code>. Evolved for 20 generations.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e0538a2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49941209">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8167,7 +8166,7 @@ Total realisation logs archived: 100
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bd80040">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75d1291a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8177,7 +8176,7 @@ Total realisation logs archived: 100
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=547a5138">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=28f4244c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

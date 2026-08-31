@@ -24,20 +24,20 @@ from __future__ import annotations
 
 import random
 
-from evoploy.adapters.sir_mesa_adapter import SIRBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.population import Population
-from evoploy.games.sir_game import COST_INFECTION
-from evoploy.records.recorder import MetaRecorder
-from evoploy.scenarios.sir_lattice import SIRLatticeScenario
-from evoploy.simulation import Simulation
-from evoploy.strategies.vaccination_strategies import (
+from evoploy.examples.sir import (
+    COST_INFECTION,
     AntiVax,
     FreeRider,
     RationalVaccinator,
     RegularVaccinator,
+    SIRBattlefield,
+    SIRLatticeScenario,
 )
+from evoploy.records.recorder import MetaRecorder
+from evoploy.simulation import Simulation
 
 LATTICE_ROWS = 12
 LATTICE_COLS = 12

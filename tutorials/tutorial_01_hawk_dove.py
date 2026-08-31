@@ -27,16 +27,17 @@ from evoploy.adapters.networkx_adapter import NetworkXBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.population import Population
-from evoploy.games.hawk_dove_game import C, V
-from evoploy.records.recorder import MetaRecorder
-from evoploy.scenarios.hawk_dove import HawkDoveScenario
-from evoploy.simulation import Simulation
-from evoploy.strategies.hawk_dove_strategies import (
+from evoploy.examples.hawk_dove import (
+    C,
+    V,
     AlwaysDove,
     AlwaysHawk,
+    HawkDoveScenario,
     RandomChoice,
     Rational,
 )
+from evoploy.records.recorder import MetaRecorder
+from evoploy.simulation import Simulation
 
 N_PLAYERS = 100
 AGENTS_PER_PLAYER = 2

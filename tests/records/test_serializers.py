@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from evoploy.games.hawk_dove_game import Action
+from evoploy.examples.hawk_dove import Action
 from evoploy.records.schema import PlayerRecord, RealisationLog
 from evoploy.records.serializers.base import Serializer
 from evoploy.records.serializers.json_serializer import JSONSerializer

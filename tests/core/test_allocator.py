@@ -13,7 +13,7 @@ from evoploy.core.allocator import (
     UniformRandomAllocator,
 )
 from evoploy.core.player import Player
-from evoploy.strategies.hawk_dove_strategies import AlwaysHawk
+from evoploy.examples.hawk_dove import AlwaysHawk
 
 
 def _players(n: int) -> list[Player]:

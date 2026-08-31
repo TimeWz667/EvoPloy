@@ -10,16 +10,16 @@ from evoploy.adapters.networkx_adapter import NetworkXBattlefield
 from evoploy.core.allocator import FixedAllocator
 from evoploy.core.player import Player
 from evoploy.core.population import Population
-from evoploy.games.hawk_dove_game import Action as _HD
-from evoploy.records.recorder import MetaRecorder
-from evoploy.scenarios.hawk_dove import HawkDoveScenario
-from evoploy.simulation import Simulation
-from evoploy.strategies.hawk_dove_strategies import (
+from evoploy.examples.hawk_dove import Action as _HD
+from evoploy.examples.hawk_dove import (
     AlwaysDove,
     AlwaysHawk,
+    HawkDoveScenario,
     RandomChoice,
     Rational,
 )
+from evoploy.records.recorder import MetaRecorder
+from evoploy.simulation import Simulation
 
 STRATEGY_REGISTRY = [AlwaysHawk, AlwaysDove, lambda: RandomChoice(0.5), Rational]
 
