@@ -48,8 +48,9 @@ filterwarnings = ["ignore::DeprecationWarning"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-# tutorials are pedagogical scripts/notebooks; docs is generated HTML
-extend-exclude = [".venv", "docs", "tutorials"]
+# tutorials are pedagogical scripts/notebooks; docs is generated HTML;
+# *.md code fences are illustrative, not maintained source
+extend-exclude = [".venv", "docs", "tutorials", "*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "RET", "SIM", "RUF"]
