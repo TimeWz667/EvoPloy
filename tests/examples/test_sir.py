@@ -111,6 +111,25 @@ def test_run_exhausts_epidemic_step_budget(monkeypatch):
     assert len(rec.generation_view().all_player_records()) == 16
 
 
+def test_default_seed_makes_the_epidemic_reproducible():
+    # No explicit seed -> Battlefield.DEFAULT_SEED (11667) flows into Mesa's
+    # numpy.random Generator, so two independent runs match exactly.
+    def infection_rates():
+        players = [Player(player_id=f"p{i}", strategy=AntiVax()) for i in range(16)]
+        rec = MetaRecorder()
+        SIRBattlefield(scenario=SIRLatticeScenario(4, 4)).deploy(
+            players, capacity=16, allocator=FixedAllocator(1), realisations=4, recorder=rec
+        )
+        return [
+            log.environment_stats["infection_rate"]
+            for log in rec.generation_view().all_realisation_logs()
+        ]
+
+    first = infection_rates()
+    assert first == infection_rates()
+    assert len(set(first)) > 1  # realisations still differ from one another
+
+
 def test_regular_vaccinator_always_pays_at_least_vaccination_cost():
     players = [Player(player_id=f"p{i}", strategy=RegularVaccinator()) for i in range(9)]
     rec = MetaRecorder()

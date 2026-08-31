@@ -10,6 +10,12 @@ Python scheduler). ``deploy()`` is concrete on the base class and owns:
   - writing results through a realisation-scoped BattlefieldView
 
 Subclasses implement build_deployment / build_model / run.
+
+``seed`` defaults to ``DEFAULT_SEED`` (11667), so a battlefield is
+reproducible out of the box: this value is what the derived generation and
+dynamics seeds count up from, and it is what Mesa feeds to ``numpy.random``
+(its per-model ``Generator``) and to the stdlib ``random`` streams the
+adapters build. Pass ``seed=None`` for OS entropy, or any other int.
 """
 
 from __future__ import annotations
@@ -28,9 +34,13 @@ if TYPE_CHECKING:
     from evoploy.core.scenario import Scenario
     from evoploy.records.recorder import MetaRecorder
 
+#: Default RNG seed for a Battlefield (and therefore for numpy.random via
+#: Mesa). Chosen once so runs are reproducible unless a seed is given.
+DEFAULT_SEED = 11667
+
 
 class Battlefield(ABC):
-    def __init__(self, scenario: Scenario, seed: int | None = None):
+    def __init__(self, scenario: Scenario, seed: int | None = DEFAULT_SEED):
         self.scenario = scenario
         self.seed = seed
 

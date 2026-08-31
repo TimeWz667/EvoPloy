@@ -145,12 +145,15 @@ print("total records:", len(gv.all_player_records()))
 total records: 24
 ```
 
-> **Reproducibility.** `Battlefield(seed=...)` fixes everything
-> infrastructure-level: the deployment layout, environment initial state,
-> Mesa/NetworkX scheduling order, and per-realisation dynamics. Strategy
-> internals that flip a coin (`RandomChoice`, `Rational` tie-breaks) use the
-> stdlib `random` module — call `random.seed(n)` once at the top of your
-> script for a fully deterministic run.
+> **Reproducibility.** A `Battlefield`'s `seed` defaults to
+> `evoploy.DEFAULT_SEED` (**11667**), so out of the box it fixes everything
+> infrastructure-level — the deployment layout, environment initial state,
+> Mesa/NetworkX scheduling order, and per-realisation dynamics — and it is
+> the value Mesa feeds to `numpy.random`. Pass `seed=None` for OS entropy,
+> or any other int. Strategy internals that flip a coin (`RandomChoice`,
+> `Rational` tie-breaks) use the stdlib `random` module — call
+> `random.seed(n)` once at the top of your script for a fully deterministic
+> run.
 
 Generation 0 prints `0.0` for everyone — that's expected. A player's
 `mean_payoff()` reads from `visible_history()`, which is only populated

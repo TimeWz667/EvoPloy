@@ -227,7 +227,9 @@ class SIRLatticeScenario:
 # DeploymentSpec.committed_actions by SIRLatticeScenario.build_deployment),
 # so build_model() just constructs the Mesa model from those fixed actions
 # and run() executes the epidemic to completion. Mesa manages
-# scheduling/execution only; cost calculation happens afterward.
+# scheduling/execution only; cost calculation happens afterward. The
+# per-realisation dynamics_seed (numpy.random via Mesa) defaults to a value
+# derived from Battlefield.DEFAULT_SEED (11667).
 # --------------------------------------------------------------------------- #
 
 

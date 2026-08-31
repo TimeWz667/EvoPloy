@@ -9,9 +9,11 @@ Three-phase per-step scheduling:
   2. (model resolves)     -- Arbiter.resolve() + Environment.advance()
   3. evaluate_and_record  -- ex-post payoff accumulation per agent
 
-Mesa's own self.random governs scheduling/shuffle order only (seeded from
-dynamics_seed). The Environment gets its own plain random.Random (env_seed),
-fully decoupled from Mesa internals.
+Mesa's own RNG (self.random plus the numpy.random Generator on self.rng)
+governs scheduling/shuffle order only, seeded from dynamics_seed -- which
+defaults to a value derived from Battlefield.DEFAULT_SEED (11667). The
+Environment gets its own plain random.Random (env_seed), fully decoupled
+from Mesa internals.
 """
 
 from __future__ import annotations

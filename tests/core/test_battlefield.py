@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from evoploy.core.allocator import FixedAllocator
-from evoploy.core.battlefield import Battlefield
+from evoploy.core.battlefield import DEFAULT_SEED, Battlefield
 from evoploy.core.deployment import AgentPlacement, DeploymentSpec
 from evoploy.core.player import Player
 from evoploy.examples.hawk_dove import Action, AlwaysHawk
@@ -15,7 +15,7 @@ from evoploy.records.recorder import MetaRecorder
 class FakeBattlefield(Battlefield):
     """Records the seeds it was handed; produces one deterministic outcome per agent."""
 
-    def __init__(self, seed=None):
+    def __init__(self, seed=DEFAULT_SEED):
         super().__init__(scenario=None, seed=seed)
         self.deployments_built = 0
         self.env_seeds: list = []
@@ -83,11 +83,28 @@ def test_records_written_for_every_realisation():
     assert all(len(p._current_gen_records) == 5 for p in players)
 
 
-def test_seedless_battlefield_passes_none_seeds():
+def test_explicit_none_seed_passes_none_seeds():
     bf = FakeBattlefield(seed=None)
     bf.deploy(_players(), capacity=3, allocator=FixedAllocator(1), realisations=2)
     assert bf.env_seeds == [None, None]
     assert bf.dynamics_seeds == [None, None]
+
+
+def test_default_seed_constant_is_11667():
+    assert DEFAULT_SEED == 11667
+
+
+def test_default_battlefield_derives_int_seeds_from_default_and_is_reproducible():
+    def run():
+        bf = FakeBattlefield()  # no seed -> DEFAULT_SEED
+        bf.deploy(_players(), capacity=3, allocator=FixedAllocator(1), realisations=3)
+        return bf.env_seeds, bf.dynamics_seeds
+
+    env_seeds, dynamics_seeds = run()
+    # generation seed is DEFAULT_SEED + 1; then one dynamics seed per realisation
+    assert env_seeds == [DEFAULT_SEED + 1] * 3
+    assert dynamics_seeds == [DEFAULT_SEED + 2, DEFAULT_SEED + 3, DEFAULT_SEED + 4]
+    assert run() == (env_seeds, dynamics_seeds)  # reproducible across instances
 
 
 def test_deploy_with_no_players_is_a_noop():
