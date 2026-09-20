@@ -1,8 +1,9 @@
 # Tutorials
 
-Two worked examples showing how to use the `evoploy` package. Each is a
-plain Python script and a pre-executed Jupyter notebook (with a bonus
-pandas/matplotlib plotting cell at the end).
+Worked examples showing how to use the `evoploy` package. Tutorials 1 and 2
+are each a plain Python script plus a pre-executed Jupyter notebook (with a
+bonus pandas/matplotlib plotting cell at the end); Tutorial 3 is a
+script-only extension of Tutorial 2 (no notebook).
 
 Run from the project root (so `evoploy` is importable):
 
@@ -10,6 +11,7 @@ Run from the project root (so `evoploy` is importable):
 pip install -e .[dev]
 python tutorials/tutorial_01_hawk_dove.py
 python tutorials/tutorial_02_sir_vaccination.py
+python tutorials/tutorial_03_sir_information_flow.py
 ```
 
 Or open the notebooks directly:
@@ -38,6 +40,27 @@ commitment; the epidemic itself is a genuine multi-step Mesa simulation.
 Uses a bespoke `SIRBattlefield` — shows how to extend the package when a
 scenario doesn't fit the generic `Arbiter`/`Environment` pattern.
 
-Both tutorials use `Simulation` + `Battlefield.deploy()` (shared seeding /
+Tutorials 1 and 2 use `Simulation` + `Battlefield.deploy()` (shared seeding /
 allocator / recorder-writing orchestration) and `MetaRecorder` +
 `InMemoryBackend`, queried afterward via `GenerationView`.
+
+## Tutorial 3 — Information flow in SIR (personal / neighbour / battlefield)
+
+Same setup as Tutorial 2, plus `LogitVaccinator` (the multinomial-logit
+discrete-choice strategy from `evoploy.core.strategy.DiscreteChoiceStrategy`)
+added to the strategy mix. Makes explicit the three information scopes that
+exist in every EvoPloy simulation and who can see what:
+
+- **Personal** — a player's own `traits` + `visible_history()`. Only that
+  player's `Strategy.decide()` call ever sees it.
+- **Neighbour** — the `perception` dict handed to `decide()` (for SIR:
+  `neighbor_vax_rate`, the vaccination rate among a player's immediate
+  lattice neighbours last generation). Local and one generation lagged.
+- **Battlefield** — population-wide aggregates (infection rate, mean
+  payoff). Visible only to the reporting/recorder layer, never passed into
+  any `Strategy.decide()` call.
+
+It wraps one player's strategy in a small `ObservingStrategy` decorator
+(defined in the tutorial itself, not the framework) to print exactly what
+personal/neighbour information reached that player's decision each
+generation, alongside the usual battlefield-wide stats.

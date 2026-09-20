@@ -13,6 +13,7 @@ from evoploy.examples.sir import (
     AntiVax,
     FreeRider,
     Health,
+    LogitVaccinator,
     RationalVaccinator,
     RegularVaccinator,
     SIRBattlefield,
@@ -76,10 +77,37 @@ def test_rational_vaccinator_tie_break(monkeypatch):
     assert outcomes <= {Action.VACCINATE, Action.NO_VACCINATE}
 
 
+def test_logit_vaccinator_default_and_explicit_beta():
+    assert LogitVaccinator().beta == LogitVaccinator.DEFAULT_BETA
+    custom = LogitVaccinator(beta={"cost": -2.0, "infection_risk": -0.5})
+    assert custom.beta == {"cost": -2.0, "infection_risk": -0.5}
+
+
+def test_logit_vaccinator_favors_cheaper_action_reliably():
+    lv = LogitVaccinator()
+    n = 3000
+    # low neighbor coverage -> infection risk is expensive -> vaccinating is cheaper
+    picks_vax = sum(
+        1 for _ in range(n) if lv.decide({"neighbor_vax_rate": 0.0}, {}, []) is Action.VACCINATE
+    )
+    assert picks_vax / n > 0.65
+    # full neighbor coverage -> infection risk is ~0 -> not vaccinating is cheaper
+    picks_novax = sum(
+        1 for _ in range(n) if lv.decide({"neighbor_vax_rate": 1.0}, {}, []) is Action.NO_VACCINATE
+    )
+    assert picks_novax / n > 0.65
+
+
+def test_logit_vaccinator_without_perception():
+    lv = LogitVaccinator()
+    assert lv.decide({}, {}, []) in (Action.VACCINATE, Action.NO_VACCINATE)
+    assert lv.estimate_utility({}, {}, []) <= 0.0
+
+
 # ------------------------------------------------------ scenario + battlefield
 def _mixed_players(n):
-    facs = [RegularVaccinator, AntiVax, lambda: FreeRider(0.5), RationalVaccinator]
-    return [Player(player_id=f"p{i:03d}", strategy=facs[i % 4]()) for i in range(n)]
+    facs = [RegularVaccinator, AntiVax, lambda: FreeRider(0.5), RationalVaccinator, LogitVaccinator]
+    return [Player(player_id=f"p{i:03d}", strategy=facs[i % 5]()) for i in range(n)]
 
 
 def test_two_generation_run_records_everything():
@@ -98,6 +126,23 @@ def test_two_generation_run_records_everything():
     assert len(gv.all_realisation_logs()) == 6
     for log in gv.all_realisation_logs():
         assert 0.0 <= log.environment_stats["infection_rate"] <= 1.0
+
+
+def test_logit_vaccinator_runs_end_to_end():
+    players = [Player(player_id=f"p{i}", strategy=LogitVaccinator()) for i in range(16)]
+    rec = MetaRecorder()
+    bf = SIRBattlefield(scenario=SIRLatticeScenario(rows=4, cols=4), seed=5)
+    alloc = FixedAllocator(instances_per_player=1)
+
+    for _ in range(2):
+        bf.deploy(players, capacity=16, allocator=alloc, realisations=3, recorder=rec)
+        for p in players:
+            p.advance_generation()
+
+    gv = rec.generation_view()
+    assert len(gv.all_player_records()) == 16 * 3 * 2
+    for record in gv.all_player_records():
+        assert record.action in (Action.VACCINATE, Action.NO_VACCINATE)
 
 
 def test_run_exhausts_epidemic_step_budget(monkeypatch):

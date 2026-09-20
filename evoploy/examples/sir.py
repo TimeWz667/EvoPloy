@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import random
 from enum import Enum
+from typing import ClassVar
 
 import networkx as nx
 from mesa import Agent, Model
@@ -23,7 +24,7 @@ from mesa.space import NetworkGrid
 
 from evoploy.core.battlefield import Battlefield
 from evoploy.core.deployment import AgentPlacement, DeploymentSpec
-from evoploy.core.strategy import Strategy
+from evoploy.core.strategy import DiscreteChoiceStrategy, Strategy
 
 # --------------------------------------------------------------------------- #
 # Game mechanics
@@ -146,6 +147,30 @@ class RationalVaccinator(Strategy):
         if cost_novax < cost_vax:
             return Action.NO_VACCINATE
         return Action.VACCINATE if random.random() < 0.5 else Action.NO_VACCINATE
+
+
+class LogitVaccinator(DiscreteChoiceStrategy):
+    """
+    Multinomial-logit vaccination choice: trades off vaccination cost against
+    perceived infection risk from unvaccinated neighbors via two independently
+    evolvable coefficients -- a probabilistic counterpart to RationalVaccinator's
+    deterministic argmax over the same two costs.
+    """
+
+    requires_perception = True
+    DEFAULT_BETA: ClassVar[dict[str, float]] = {"cost": -1.0, "infection_risk": -1.0}
+
+    def __init__(self, beta: dict[str, float] | None = None, mutation_sigma: float = 0.1):
+        super().__init__(dict(self.DEFAULT_BETA) if beta is None else beta, mutation_sigma)
+
+    def alternative_features(self, perception, traits, history) -> dict[Action, dict[str, float]]:
+        neighbor_vax_rate = perception.get("neighbor_vax_rate", 0.5)
+        return {
+            Action.VACCINATE: {"cost": expected_cost(Action.VACCINATE, neighbor_vax_rate)},
+            Action.NO_VACCINATE: {
+                "infection_risk": expected_cost(Action.NO_VACCINATE, neighbor_vax_rate)
+            },
+        }
 
 
 # --------------------------------------------------------------------------- #
