@@ -1,0 +1,32 @@
+name: evoploy
+
+services:
+  # Jupyter Notebook server for the demo. Starts on `docker compose up`.
+  #   http://localhost:8888/  (token auth disabled for local use)
+  jupyter:
+    build: .
+    image: evoploy:dev
+    ports:
+      - "8888:8888"
+    volumes:
+      # live-edit the package and notebooks from the host
+      - ./evoploy:/app/evoploy
+      - ./tutorials:/app/tutorials
+      - ./tests:/app/tests
+      - ./docs:/app/docs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8888/api"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Test runner. Not started by `up` (test profile); run it explicitly:
+  #   docker compose run --rm test
+  test:
+    build: .
+    image: evoploy:dev
+    profiles: ["test"]
+    command: ["pytest", "-q", "--cov"]
+    volumes:
+      - ./evoploy:/app/evoploy
+      - ./tests:/app/tests

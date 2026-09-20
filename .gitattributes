@@ -1,0 +1,17 @@
+# Normalise line endings: LF in the repo, native on checkout for text files.
+* text=auto
+
+# Always LF — these are consumed by Linux tooling / containers.
+*.py       text eol=lf
+*.toml     text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.sh       text eol=lf
+*.md       text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+.gitignore text eol=lf
+
+# Treat notebooks and HTML exports as text but don't diff them inline.
+*.ipynb    text eol=lf -diff
+*.html     text eol=lf -diff
